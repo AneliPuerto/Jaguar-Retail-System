@@ -13,17 +13,18 @@ public final class Permisos {
     private static final Map<Rol, Set<Accion>> PERMISOS = new EnumMap<>(Rol.class);
 
     static {
-        // Administrador Central: todo, incluida la liquidación de cuentas.
-        PERMISOS.put(Rol.ADMINISTRADOR_CENTRAL, EnumSet.allOf(Accion.class));
+        // El diagrama le asigna consulta global y administración de cuentas por cobrar.
+        PERMISOS.put(Rol.ADMINISTRADOR_CENTRAL, EnumSet.of(
+                Accion.CONSULTAR_INVENTARIO_GLOBAL,
+                Accion.CONSULTAR_CUENTAS,
+                Accion.LIQUIDAR_CUENTA));
 
-        // Ventas CDU: inventario, traspasos, POS y consulta de cuentas. NO liquida.
+        // CDU administra el almacén principal, consulta su stock y abastece otras bodegas.
         PERMISOS.put(Rol.VENTAS_CDU, EnumSet.of(
                 Accion.GESTIONAR_INVENTARIO,
-                Accion.CONSULTAR_INVENTARIO_GLOBAL,
                 Accion.CONSULTAR_INVENTARIO_PROPIO,
                 Accion.TRASPASAR_MERCANCIA,
-                Accion.USAR_POS,
-                Accion.CONSULTAR_CUENTAS));
+                Accion.USAR_POS));
 
         // Ventas Sociales y Ventas Matemáticas: POS y consulta de su propio inventario.
         Set<Accion> sucursal = EnumSet.of(Accion.USAR_POS, Accion.CONSULTAR_INVENTARIO_PROPIO);

@@ -11,19 +11,27 @@ import org.junit.jupiter.api.Test;
 class PermisosTest {
 
     @Test
-    void elAdministradorCentralPuedeTodo() {
-        for (Accion accion : Accion.values()) {
+    void administradorCentralConsultaInventarioGlobalYAdministraCuentas() {
+        for (Accion accion : List.of(Accion.CONSULTAR_INVENTARIO_GLOBAL, Accion.CONSULTAR_CUENTAS,
+                Accion.LIQUIDAR_CUENTA)) {
             assertTrue(Permisos.puede(Rol.ADMINISTRADOR_CENTRAL, accion), accion.name());
+        }
+        for (Accion accion : List.of(Accion.GESTIONAR_INVENTARIO, Accion.CONSULTAR_INVENTARIO_PROPIO,
+                Accion.TRASPASAR_MERCANCIA, Accion.USAR_POS)) {
+            assertFalse(Permisos.puede(Rol.ADMINISTRADOR_CENTRAL, accion), accion.name());
         }
     }
 
     @Test
-    void ventasCduTieneInventarioTraspasosPosYCuentasPeroNoLiquida() {
-        for (Accion accion : List.of(Accion.GESTIONAR_INVENTARIO, Accion.CONSULTAR_INVENTARIO_GLOBAL,
-                Accion.TRASPASAR_MERCANCIA, Accion.USAR_POS, Accion.CONSULTAR_CUENTAS)) {
+    void ventasCduAdministraElAlmacenCentralPeroNoVeInventarioGlobal() {
+        for (Accion accion : List.of(Accion.GESTIONAR_INVENTARIO, Accion.CONSULTAR_INVENTARIO_PROPIO,
+                Accion.TRASPASAR_MERCANCIA, Accion.USAR_POS)) {
             assertTrue(Permisos.puede(Rol.VENTAS_CDU, accion), accion.name());
         }
-        assertFalse(Permisos.puede(Rol.VENTAS_CDU, Accion.LIQUIDAR_CUENTA));
+        for (Accion accion : List.of(Accion.CONSULTAR_INVENTARIO_GLOBAL, Accion.CONSULTAR_CUENTAS,
+                Accion.LIQUIDAR_CUENTA)) {
+            assertFalse(Permisos.puede(Rol.VENTAS_CDU, accion), accion.name());
+        }
     }
 
     @Test
@@ -48,7 +56,8 @@ class PermisosTest {
     void cadaQuienSoloVeSuBodegaSalvoPermisoGlobal() {
         assertTrue(Permisos.puedeConsultarBodega(Rol.VENTAS_SOCIALES, 2, 2));
         assertFalse(Permisos.puedeConsultarBodega(Rol.VENTAS_SOCIALES, 2, 3));
-        assertTrue(Permisos.puedeConsultarBodega(Rol.VENTAS_CDU, 1, 3));
+        assertTrue(Permisos.puedeConsultarBodega(Rol.VENTAS_CDU, 1, 1));
+        assertFalse(Permisos.puedeConsultarBodega(Rol.VENTAS_CDU, 1, 3));
         assertTrue(Permisos.puedeConsultarBodega(Rol.ADMINISTRADOR_CENTRAL, null, 2));
     }
 

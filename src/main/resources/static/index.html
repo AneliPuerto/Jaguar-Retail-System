@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punto de venta | Jaguar Retail System</title>
+  <link rel="stylesheet" href="pos.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div><p class="eyebrow">JAGUAR RETAIL SYSTEM</p><h1>Punto de venta</h1></div>
+      <div id="operator" class="operator">Sesión de vendedor</div>
+    </header>
+
+    <section class="search-panel" aria-labelledby="search-title">
+      <label id="search-title" for="product-search">Código de barras o nombre del producto</label>
+      <input id="product-search" type="search" autocomplete="off" autofocus
+             placeholder="Escanea un código o escribe un nombre">
+      <p class="hint">El lector USB escribe el código y envía Enter.</p>
+      <div id="suggestions" class="suggestions" role="listbox" aria-live="polite"></div>
+    </section>
+
+    <section class="sale-panel" aria-labelledby="cart-title">
+      <div class="section-heading"><h2 id="cart-title">Carrito</h2><span id="item-count">0 artículos</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th>Precio c/IVA</th><th>Cantidad</th><th>Importe</th><th></th></tr></thead>
+          <tbody id="cart-lines"><tr><td colspan="5" class="empty">Escanea o busca un producto para empezar.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="totals" aria-live="polite">
+        <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <div><span>IVA (16%)</span><strong id="iva">$0.00</strong></div>
+        <div class="grand-total"><span>Total</span><strong id="total">$0.00</strong></div>
+      </div>
+      <button id="checkout" class="primary" disabled>Cobrar</button>
+    </section>
+  </main>
+
+  <dialog id="payment-dialog">
+    <form id="payment-form" method="dialog">
+      <div class="section-heading"><h2>Confirmar cobro</h2><button type="button" id="cancel-payment" class="icon-button" aria-label="Cerrar">×</button></div>
+      <label for="payment-method">Método de pago</label>
+      <select id="payment-method" required>
+        <option value="EFECTIVO">Efectivo</option>
+        <option value="TARJETA">Tarjeta</option>
+        <option value="INTERUADY">Interuady</option>
+      </select>
+      <fieldset id="interuady-fields" hidden>
+        <legend>Datos obligatorios de Interuady</legend>
+        <label for="dependencia">Departamento / Dependencia</label><input id="dependencia">
+        <label for="cp-responsable">CP responsable del pago</label><input id="cp-responsable">
+        <label for="solicitante">Solicitante / Autoriza</label><input id="solicitante">
+      </fieldset>
+      <p id="payment-error" class="error" role="alert"></p>
+      <button id="confirm-payment" class="primary" type="submit">Confirmar venta</button>
+    </form>
+  </dialog>
+  <script src="pos.js" defer></script>
+</body>
+</html>

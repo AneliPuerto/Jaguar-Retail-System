@@ -2,10 +2,10 @@
 
 | ID | Épica / ámbito | Descripción del PBI / requisito | Imp. | Fact. | Puntaje | Prioridad | Estado / validación |
 |---|---|---|---:|---:|---:|---|---|
-| RF-1.1 | EPIC-01 | Autenticación y autorización basada en 4 roles: Administrador Central, Administrador/Ventas CDU, Ventas Sociales y Ventas Matemáticas. | 5 | 5 | 5.0 | Alta | Validado. Jerarquía de permisos confirmada. |
-| RF-1.2 | EPIC-01 | Registro de productos por CDU con código, nombre, tipo, color, talla, costo neto, precio de venta, proveedor y almacén. | 5 | 5 | 5.0 | Alta | Validado con el proceso de inventario del cliente. |
-| RF-1.3 | EPIC-01 | Generación y asignación automática de un código de barras único después de crear un producto. | 5 | 5 | 5.0 | Alta | Validado con el proceso de inventario del cliente. |
-| RF-1.4 | EPIC-01 | Control de existencias separado por bodega, con actualización del stock global y local. Incluye traspaso de mercancía desde CDU. | 5 | 4 | 4.6 | Alta | Validado. CDU opera como almacén central unificado. |
+| RF-1.1 | EPIC-01 | Autenticación y autorización basada en 4 roles: Administrador Central, Ventas CDU, Ventas Sociales y Ventas Matemáticas. El Administrador Central tiene alcance global; cada rol de venta se limita a su unidad. | 5 | 5 | 5.0 | Alta | Validado. Solo el Administrador Central consulta todas las bodegas. |
+| RF-1.2 | EPIC-01 | Registrar productos con código, nombre, tipo, color, talla, costo neto, precio de venta, proveedor y almacén. | 5 | 5 | 5.0 | Alta | Validado con el proceso de inventario del cliente; el rol responsable no se especifica en README ni en el diagrama de clases. |
+| RF-1.3 | EPIC-01 | Generación y asignación automática de un código de barras único después de crear un producto. | 5 | 5 | 5.0 | Alta | Validado con el proceso de inventario del cliente; el rol responsable no se especifica en README ni en el diagrama de clases. |
+| RF-1.4 | EPIC-01 | Control de existencias separado por bodega. CDU modifica el inventario del almacén principal y realiza traspasos; Administrador Central puede consultar el inventario global. | 5 | 4 | 4.6 | Alta | Validado. CDU opera como almacén central unificado. |
 | RF-2.1 | EPIC-02 | Búsqueda predictiva o lectura de código de barras para precargar imagen, código, nombre y precio del producto. | 5 | 4 | 4.6 | Alta | Validado; el cliente requiere el uso de lector. |
 | RF-2.2 | EPIC-02 | Descuento automático del stock del almacén/boutique donde se realiza la venta. | 5 | 4 | 4.6 | Alta | Validado con el proceso de ventas. |
 | RF-2.3 | EPIC-02 | Procesamiento de pagos en mostrador: efectivo, tarjeta e Interuady. | 5 | 4 | 4.6 | Alta | Validado. (Pagos web descartados del alcance). |
@@ -18,6 +18,17 @@
 | RNF-5 | EPIC-02 | El POS web debe interpretar Keyboard Wedge generado por lectores de códigos de barras USB genéricos. | 5 | 5 | 5.0 | Alta | Validado con la necesidad de hardware. |
 
 ### Épicas y ámbitos
+
+### Matriz de permisos acordada
+
+| Rol | Permisos |
+|---|---|
+| Administrador Central | Consultar existencias de todas las bodegas; gestionar y liquidar cuentas por cobrar. |
+| Ventas CDU | Modificar y consultar el inventario del almacén principal; participar en el flujo de ventas desde CDU. |
+| Ventas Sociales | Operar el punto de venta local de Sociales. |
+| Ventas Matemáticas | Operar el punto de venta local de Matemáticas. |
+
+El README y el diagrama de clases no especifican quién da de alta productos ni genera códigos de barras. El diagrama tampoco detalla qué bodegas pueden consultar las unidades Sociales y Matemáticas.
 
 Las épicas agrupan los requisitos funcionales y no funcionales de acuerdo con el área
 del sistema a la que pertenecen. Toda la gestión E-commerce (antigua EPIC-03) ha sido declarada fuera de alcance por el cliente para esta fase.

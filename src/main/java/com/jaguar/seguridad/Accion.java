@@ -2,7 +2,7 @@ package com.jaguar.seguridad;
 
 /** Acciones del sistema sujetas a control de permisos. */
 public enum Accion {
-    /** Alta/edición de productos y existencias (inventario completo). */
+    /** Modificar existencias dentro del alcance asignado al rol. */
     GESTIONAR_INVENTARIO,
     /** Ver existencias de cualquier bodega. */
     CONSULTAR_INVENTARIO_GLOBAL,

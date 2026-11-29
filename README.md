@@ -13,9 +13,26 @@ Jaguar Retail System tiene como objetivo centralizar y gestionar los procesos
 de inventario y venta, proporcionando información actualizada sobre productos,
 existencias y operaciones comerciales.
 
-Actualmente el proyecto se encuentra en la etapa de análisis y diseño,
-trabajando en la definición de requisitos, priorización, modelado y
-organización de la documentación.
+El proyecto conserva la documentación de análisis y diseño y comienza la
+implementación de sus módulos base, con los contratos compartidos y el punto
+de venta.
+
+## Implementación inicial
+
+- Java 17 y Spring Boot 4 para el servidor web.
+- JDBC con `JdbcTemplate` en POS, conservando las clases compartidas
+  `BaseDatos`, `UsuarioDAO`, `Sesion` y `Permisos` del proyecto.
+- PostgreSQL conforme al esquema en `src/main/resources/db/schema.sql`;
+  la conexión usa las variables `JAGUAR_DB_*`.
+- El POS toma el precio de catálogo como precio final con IVA incluido y
+  desglosa IVA al 16% en el total de la venta.
+- El diagrama de clases asigna al CDU la modificación y consulta del inventario
+  del almacén principal. El Administrador Central consulta el inventario global
+  y administra las cuentas por cobrar; las sucursales atienden sus puntos de
+  venta locales.
+
+El detalle de las clases, rutas y contratos del POS está en
+[`docs/issue-50-pos.md`](./docs/issue-50-pos.md).
 
 ---
 ##  Integrantes del Equipo y Roles

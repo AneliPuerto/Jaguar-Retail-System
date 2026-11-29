@@ -24,16 +24,18 @@ Desarrollar un sistema de escritorio/web interno que permita centralizar y gesti
 
 El sistema contempla una jerarquía de acceso estricta basada en 4 roles definitivos:
 
-- Administrador Central (Único con permisos para liquidar Cuentas por Cobrar)
-- Ventas CDU (Gestión de catálogo global, almacén principal y ventas locales)
-- Ventas Sociales (Operaciones exclusivas de cobro e inventario local)
-- Ventas Matemáticas (Operaciones exclusivas de cobro e inventario local)
+- **Administrador Central:** consulta existencias de todas las bodegas y gestiona/liquida Cuentas por Cobrar.
+- **Ventas CDU:** modifica y consulta el inventario del almacén principal CDU; el CDU abastece a las demás bodegas.
+- **Ventas Sociales:** personal operativo de la unidad de venta Sociales.
+- **Ventas Matemáticas:** personal operativo de la unidad de venta Matemáticas.
+
+El diagrama de clases no asigna al Administrador Central la modificación del inventario ni una función de venta en POS; tampoco describe permisos de inventario para las sucursales Sociales y Matemáticas.
 
 ## 5. Alcance del producto
 
 Tras el refinamiento operativo con el cliente, el producto se centra exclusivamente en los siguientes ámbitos:
 
-- Gestión de inventario, catálogo local y traspasos de mercancía.
+- Gestión del inventario del almacén principal desde CDU, consulta global por el Administrador Central y traspasos entre bodegas desde CDU.
 - Punto de venta físico (POS).
 - Cuentas por cobrar (Gestión de deuda institucional Interuady).
 - Requisitos transversales de rendimiento, disponibilidad, seguridad y arquitectura.
