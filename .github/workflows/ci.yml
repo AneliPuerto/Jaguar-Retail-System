@@ -1,0 +1,44 @@
+name: CI
+
+# Compila y corre las pruebas en cada push y en cada Pull Request hacia main.
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+jobs:
+  construir-y-probar:
+    runs-on: ubuntu-latest
+
+    # PostgreSQL real para la prueba de integración (esquema, seed, login, transacciones).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: dev
+          POSTGRES_DB: jaguar
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      JAGUAR_DB_URL: jdbc:postgresql://localhost:5432/jaguar
+      JAGUAR_DB_USER: postgres
+      JAGUAR_DB_PASSWORD: dev
+      JAGUAR_ENTORNO: pruebas
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compilar, probar y empaquetar
+        run: mvn -B verify
