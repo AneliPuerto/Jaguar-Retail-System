@@ -71,20 +71,35 @@ diseño o tiempo de ejecución.
 | P1.0 | Preparación de láminas y material gráfico de apoyo visual para la exposición final/avance de la Etapa 2. | 3 | 
 | P2.0 | Ensayos y control del ritmo de presentación ajustado al tiempo límite (5 minutos). | 3 | 
 
+**NOVIEMBRE**
+| ID de tarea | Descripción | Tamaño | 
+|---|---|---:|
+|Q1.0|Organización inicial del repositorio de GitHub y definición de la estructura de carpetas.|3|
+|R1.0|Levantamiento, especificación (RF/RNF) y validación de requisitos con cliente (FMAT / Boutique Central)|3|
+|S1.0|BD, Auth y Permisos: Esquema de 7 tablas e índice en codigo_barras, seed.sql (3 bodegas, 4 usuarios por rol, ~10 productos), conexión (src/db/), login con contraseña cifrada y sesión, y control de permisos por rol.|5|
+|T1.0|Inventario: clases Producto, Almacen e Inventario vía BaseDatos, alta de producto para CDU con código único (UNIQUE) y existencia inicial transaccional, consulta de inventario con filtro de sesión y traspasos transaccionales desde CDU (WHERE existencia >= n).|5|
+|U1.0|POS: clases Venta, DetalleVenta y Pago, carrito en sesión con BigDecimal (subtotal, IVA 16 % y total), búsqueda por lector USB (Enter) y por nombre con sugerencias, pantalla de venta con validación de stock y cobro atómico (efectivo, tarjeta o Interuady).|5|
+|V1.0|MVC, Interuady y Boleto: modelos, controladores, vistas, enrutador y arranque con variables JAGUAR_DB_* y /health; plantilla base y menú por rol (Permisos); CuentaPorCobrar y formulario obligatorio Interuady; pantalla de cuentas y liquidación atómica solo para Administrador Central (403 a otros roles); boleto térmico (80 mm) con subtotal, IVA 16 %, total e impresión.|5|
+|W1.0|Documentación final: README.md con instrucciones de instalación y ejecución (Java 17, Maven, PostgreSQL 16 con Docker, variables JAGUAR_DB_*, schema.sql y seed.sql), usuarios de prueba por rol y actualización de bitácora y métricas (4 integrantes, 25 % cada uno).|3|
+|X1.0|Validación conjunta de pruebas del sistema con participación de Product Owner, Scrum Master y todos los integrantes del proyecto.|5|
+|Y1.0|Grabación, edición y entrega del video de la última entrega del proyecto.|3|
+
 ---
 
 ## 3. Consolidador de Contribución por Integrante
 
 Para demostrar el cumplimiento equitativo del trabajo académico, del **porcentaje de esfuerzo** totales se distribuyen proporcionalmente entre los 5 integrantes:
 
-| Integrante | Rol | % Contribución Calculado | Evidencias Directas en Repositorio |
-| :--- | :--- | :---: | :---: | 
-| **Axel** | Líder / Product Owner | **20%** | `docs/producto.md`<br>`docs/requisitos.md`<br> `docs/competencias.md` |
-| **Mariana** | Scrum Master | **20%** | `docs/proceso.md`<br> `docs/metricas-y-bitacora.md`<br> `README.md` |
-| **Rodrigo** | Diseñador | **20%** | `docs/diseño_matriz_trazabilidad.md` |
-| **Hiram** | Diseñador | **20%** | `diagramas/casos-de-uso.png`<br> y `presentacion/presentacion.pdf` |
-| **Salomón** | Diseñador | **20%** |`diagramas/diagrama-clases.png`  |
-| **TOTAL** | **100%** | **Entregable Completo Validado** |
+| Integrante | Rol | % Contribución Calculado | 
+| :--- | :--- | :---: | 
+| **Axel** | Líder / Product Owner | **25%** | 
+| **Mariana** | Scrum Master | **25%** | 
+| **Rodrigo** | Diseñador | **25%** | 
+| **Hiram** | Diseñador | **25%** | 
+| **TOTAL** | **100%** | 
 
 **Nota de Ajuste de Metodología (Control de Cambios):**  
-Tras la baja formal de la integrante Jennifer, el equipo redistribuyó el 100% de la carga del proyecto entre los 5 miembros activos. Hiram junto a Rodrigo asumieron las tareas del área de diseño visual, reajustando los porcentajes de esfuerzo correspondientes para respaldar objetivamente la Métrica de Contribución Individual.
+*OCTUBRE*
+Tras la baja formal de la integrante Jennifer, el equipo redistribuyó el 100% de la carga del proyecto entre los 5 miembros activos. Hiram asumio las tareas del área de diseño visual, reajustando los porcentajes de esfuerzo correspondientes para respaldar objetivamente la Métrica de Contribución Individual.
+*NOVIEMBRE*
+Tras la baja formal del integrante Salomón, el equipo redistribuyó el 100% de la carga del proyecto entre los 4 miembros activos, quedando cada integrante con una contribución equitativa del 25 %.

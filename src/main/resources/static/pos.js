@@ -100,11 +100,21 @@ cartLines.addEventListener('click', async event => {
   } catch (error) { showError(error); }
 });
 
-paymentMethod.addEventListener('change', () => {
-  interuadyFields.hidden = paymentMethod.value !== 'INTERUADY';
-});
+const interuadyInputs = interuadyFields.querySelectorAll('input');
+
+/** Con Interuady los 3 campos son obligatorios; con otro método se ocultan, se vacían y dejan de exigirse. */
+function syncInteruady() {
+  const esInteruady = paymentMethod.value === 'INTERUADY';
+  interuadyFields.hidden = !esInteruady;
+  interuadyInputs.forEach(input => {
+    input.required = esInteruady;
+    if (!esInteruady) input.value = '';
+  });
+}
+paymentMethod.addEventListener('change', syncInteruady);
 document.querySelector('#checkout').addEventListener('click', () => {
   document.querySelector('#payment-error').textContent = '';
+  syncInteruady();
   paymentDialog.showModal();
 });
 document.querySelector('#cancel-payment').addEventListener('click', () => paymentDialog.close());
@@ -121,9 +131,8 @@ document.querySelector('#payment-form').addEventListener('submit', async event =
   try {
     const sale = await request('/api/pos/cobrar', { method: 'POST', body: JSON.stringify(payload) });
     paymentDialog.close();
-    await refreshCart();
-    alert(`Venta #${sale.id} confirmada. Total: ${money(sale.totales.total)}`);
-    searchInput.focus();
+    // El ticket se arma en el servidor con los datos guardados de la venta.
+    window.location.href = `/ticket/${encodeURIComponent(sale.id)}`;
   } catch (err) { error.textContent = err.message; }
 });
 

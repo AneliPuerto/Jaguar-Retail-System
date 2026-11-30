@@ -20,20 +20,10 @@ de venta.
 ## Implementación inicial
 
 - Java 17 y Spring Boot 4 para el servidor web.
-- JDBC con `JdbcTemplate` en POS, conservando las clases compartidas
-  `BaseDatos`, `UsuarioDAO`, `Sesion` y `Permisos` del proyecto.
-- PostgreSQL conforme al esquema en `src/main/resources/db/schema.sql`;
-  la conexión usa las variables `JAGUAR_DB_*`.
-- El POS toma el precio de catálogo como precio final con IVA incluido y
-  desglosa IVA al 16% en el total de la venta.
-- El diagrama de clases asigna al CDU la modificación y consulta del inventario
-  del almacén principal. El Administrador Central consulta el inventario global
-  y administra las cuentas por cobrar; las sucursales atienden sus puntos de
-  venta locales.
-
-El detalle de las clases, rutas y contratos del POS está en
-[`docs/issue-50-pos.md`](./docs/issue-50-pos.md).
-
+- JDBC con `JdbcTemplate` en POS, conservando las clases compartidas `BaseDatos`, `UsuarioDAO`, `Sesion` y `Permisos` del proyecto.
+- PostgreSQL conforme al esquema en `src/main/resources/db/schema.sql`; la conexión usa las variables `JAGUAR_DB_*`.
+- El POS toma el precio de catálogo como precio final con IVA incluido y desglosa IVA al 16% en el total de la venta.
+- El diagrama de clases asigna al CDU la modificación y consulta del inventario del almacén principal. El Administrador Central consulta el inventario global y administra las cuentas por cobrar; las sucursales atienden sus puntos de venta locales.
 ---
 ##  Integrantes del Equipo y Roles
 
@@ -43,7 +33,6 @@ El detalle de las clases, rutas y contratos del POS está en
 | **Mariana Aneli Puerto Noh** | Scrum Master | 
 | **Hiram Gael Dzul Bernal** | Diseñador  | 
 | **Martin Rodrigo Farfan Calderón** | Diseñador |
-| **Salomon Jesus Balam Chuc** | Diseñador |
 
 ## Documentación
 
@@ -80,18 +69,15 @@ Toda la documentación del proyecto se encuentra en la carpeta [`docs/`](./docs/
 ---
 
 ## Estructura del repositorio
-```text
 Jaguar-Retail-System/
 ├── docs/
 │   ├── diagramas/
 │   │   ├── diagrama-clases.md
 │   │   ├── diagrama-clases.svg
 │   │   ├── Casos-de-uso.png
-|   |   └── detallescasodeuso.md
-│   │
+│   │   └── detallescasodeuso.md
 │   ├── presentacion/
 │   │   └── Presentacion1.md
-│   │
 │   ├── bitacora.md
 │   ├── competencias.md
 │   ├── diseño_matriz_trazabilidad.md
@@ -101,4 +87,68 @@ Jaguar-Retail-System/
 │   ├── producto.md
 │   └── requisitos.md
 ├── src/
+│   ├── main/
+│   │   ├── java/com/jaguar/
+│   │   │   ├── dao/
+│   │   │   │   └── UsuarioDAO.java
+│   │   │   ├── db/
+│   │   │   │   ├── BaseDatos.java
+│   │   │   │   ├── BaseDatosException.java
+│   │   │   │   ├── FabricaDataSource.java
+│   │   │   │   ├── MapeadorFila.java
+│   │   │   │   └── TrabajoTransaccional.java
+│   │   │   ├── modelo/
+│   │   │   │   ├── AdmonCentral.java
+│   │   │   │   ├── CDU.java
+│   │   │   │   ├── Rol.java
+│   │   │   │   ├── Usuario.java
+│   │   │   │   └── UsuarioSucursal.java
+│   │   │   ├── pos/
+│   │   │   │   ├── domain/
+│   │   │   │   │   ├── CarritoVenta.java
+│   │   │   │   │   ├── DatosInteruady.java
+│   │   │   │   │   ├── DetalleVenta.java
+│   │   │   │   │   ├── MetodoPago.java
+│   │   │   │   │   ├── ProductoPOS.java
+│   │   │   │   │   ├── ResumenVenta.java
+│   │   │   │   │   ├── SesionPOS.java
+│   │   │   │   │   ├── Venta.java
+│   │   │   │   │   └── VentaConfirmada.java
+│   │   │   │   ├── repository/
+│   │   │   │   │   ├── ProductoPosJdbcRepository.java
+│   │   │   │   │   └── VentaPosJdbcRepository.java
+│   │   │   │   ├── service/
+│   │   │   │   │   └── VentaPosService.java
+│   │   │   │   └── web/
+│   │   │   │       ├── PosController.java
+│   │   │   │       └── PosExceptionHandler.java
+│   │   │   ├── seguridad/
+│   │   │   │   ├── AccesoDenegadoException.java
+│   │   │   │   ├── Accion.java
+│   │   │   │   ├── Contrasenas.java
+│   │   │   │   └── Permisos.java
+│   │   │   ├── sesion/
+│   │   │   │   ├── AlmacenSesion.java
+│   │   │   │   ├── AlmacenSesionMemoria.java
+│   │   │   │   ├── ServicioAutenticacion.java
+│   │   │   │   └── Sesion.java
+│   │   │   ├── web/
+│   │   │   │   └── ServidorSalud.java
+│   │   │   ├── Aplicacion.java
+│   │   │   └── ConfiguracionAplicacion.java
+│   │   └── resources/
+│   │       ├── db/
+│   │       │   ├── schema.sql
+│   │       │   └── seed.sql
+│   │       ├── static/
+│   │       │   ├── index.html
+│   │       │   ├── pos.css
+│   │       │   └── pos.js
+│   │       └── application.properties
+│   └── test/java/com/jaguar/
+│       ├── db/
+│       ├── seguridad/
+│       ├── sesion/
+│       ├── web/
+│       └── AplicacionTest.java
 └── README.md

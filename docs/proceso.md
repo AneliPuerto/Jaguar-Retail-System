@@ -17,6 +17,10 @@ En esta etapa se identifican y documentan los requisitos funcionales (RF) y no f
 **Octubre**
 Durante la segunda etapa se refina y se confirma el alcance del proyecto. El cual se concentra exclusivamente en el punto de venta físico (POS), el control de inventario inter-campus y la gestión de cuentas por cobrar (Interuady). Toda la funcionalidad relativa a E-commerce y pasarela web (antigua EPIC-03) y recolección BOPIS fue declarada fuera de alcance.
 
+**Noviembre**
+En la etapa final se traducen los requisitos validados y los acuerdos con el cliente en especificaciones técnicas y tareas operativas de base de datos, seguridad/permisos, inventario, punto de venta (POS), arquitectura MVC, cuentas por cobrar Interuady, boleto térmico y documentación de entrega.
+
+
 ### 2.2 Priorización
 
 Los requisitos identificados se priorizan mediante una Matriz de Priorización
@@ -74,8 +78,7 @@ Para garantizar una gestión ágil y ordenada a lo largo del ciclo de vida del *
 | **Axel** | Product Owner | Definición de la visión del producto, alcance, propuesta de valor, especificación de Requisitos Funcionales (RF) y No Funcionales (RNF), priorización y argumentación de competencias. |
 | **Mariana** | Scrum Master | Definición y seguimiento del marco de trabajo ágil, registro de bitácoras de reuniones, control de la Métrica de Contribución Individual y organización del repositorio en GitHub. |
 | **Hiram** | Diseñador (UX/UI y Presentación) | Modelado del Diagrama de Casos de Uso del sistema, especificación de actores, flujos de interacción, criterios de aceptación, diseño de la estructura visual e interfaz (UI) para exposiciones y material de apoyo. |
-| **Rodrigo** | Diseñador (UML) | Modelado del Diagrama de Clases UML, especificación de entidades del dominio y creación de assets gráficos para la documentación técnica. |
-| **Salomón** | Diseñador (Arquitectura) | Co-diseño del Diagrama de Clases UML, definición de atributos, métodos, relaciones de entidades y apoyo en la estructuración de la arquitectura técnica. |
+| **Rodrigo** | Diseñador (UML/Arquitectur) | Modelado y refinamiento del Diagrama de Clases UML, trazabilidad con requisitos, estructura/arquitectura del sistema, soporte técnico y participación en pruebas. |
 
 ---
 

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso denegado (403) | Jaguar Retail System</title>
+    <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+</head>
+<body>
+    <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+    <main class="layout">
+        <section class="sale-panel">
+            <h1>403 · Acceso denegado</h1>
+            <p class="error" th:text="${mensajeError != null ? mensajeError : 'No tienes permisos para realizar esta acción.'}">
+                No tienes permisos para realizar esta acción.
+            </p>
+            <a th:href="@{/inicio}">Volver al inicio</a>
+        </section>
+    </main>
+</body>
+</html>
