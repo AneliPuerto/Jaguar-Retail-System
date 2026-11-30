@@ -67,88 +67,67 @@ Toda la documentación del proyecto se encuentra en la carpeta [`docs/`](./docs/
   
 
 ---
-
 ## Estructura del repositorio
+
+El proyecto está organizado por capas y módulos para separar la lógica del negocio, el acceso a datos, la interfaz web y las pruebas.
+
+```text
 Jaguar-Retail-System/
-├── docs/
+│
+├── docs/                        
 │   ├── diagramas/
-│   │   ├── diagrama-clases.md
-│   │   ├── diagrama-clases.svg
-│   │   ├── Casos-de-uso.png
-│   │   └── detallescasodeuso.md
 │   ├── presentacion/
-│   │   └── Presentacion1.md
 │   ├── bitacora.md
 │   ├── competencias.md
-│   ├── diseño_matriz_trazabilidad.md
 │   ├── diseño.md
 │   ├── metricas.md
 │   ├── proceso.md
 │   ├── producto.md
 │   └── requisitos.md
+│
 ├── src/
 │   ├── main/
 │   │   ├── java/com/jaguar/
-│   │   │   ├── dao/
-│   │   │   │   └── UsuarioDAO.java
-│   │   │   ├── db/
-│   │   │   │   ├── BaseDatos.java
-│   │   │   │   ├── BaseDatosException.java
-│   │   │   │   ├── FabricaDataSource.java
-│   │   │   │   ├── MapeadorFila.java
-│   │   │   │   └── TrabajoTransaccional.java
-│   │   │   ├── modelo/
-│   │   │   │   ├── AdmonCentral.java
-│   │   │   │   ├── CDU.java
-│   │   │   │   ├── Rol.java
-│   │   │   │   ├── Usuario.java
-│   │   │   │   └── UsuarioSucursal.java
-│   │   │   ├── pos/
-│   │   │   │   ├── domain/
-│   │   │   │   │   ├── CarritoVenta.java
-│   │   │   │   │   ├── DatosInteruady.java
-│   │   │   │   │   ├── DetalleVenta.java
-│   │   │   │   │   ├── MetodoPago.java
-│   │   │   │   │   ├── ProductoPOS.java
-│   │   │   │   │   ├── ResumenVenta.java
-│   │   │   │   │   ├── SesionPOS.java
-│   │   │   │   │   ├── Venta.java
-│   │   │   │   │   └── VentaConfirmada.java
-│   │   │   │   ├── repository/
-│   │   │   │   │   ├── ProductoPosJdbcRepository.java
-│   │   │   │   │   └── VentaPosJdbcRepository.java
-│   │   │   │   ├── service/
-│   │   │   │   │   └── VentaPosService.java
-│   │   │   │   └── web/
-│   │   │   │       ├── PosController.java
-│   │   │   │       └── PosExceptionHandler.java
-│   │   │   ├── seguridad/
-│   │   │   │   ├── AccesoDenegadoException.java
-│   │   │   │   ├── Accion.java
-│   │   │   │   ├── Contrasenas.java
-│   │   │   │   └── Permisos.java
-│   │   │   ├── sesion/
-│   │   │   │   ├── AlmacenSesion.java
-│   │   │   │   ├── AlmacenSesionMemoria.java
-│   │   │   │   ├── ServicioAutenticacion.java
-│   │   │   │   └── Sesion.java
-│   │   │   ├── web/
-│   │   │   │   └── ServidorSalud.java
-│   │   │   ├── Aplicacion.java
-│   │   │   └── ConfiguracionAplicacion.java
+│   │   │   ├── controller/       
+│   │   │   ├── dao/              
+│   │   │   ├── db/               
+│   │   │   ├── modelo/           
+│   │   │   ├── pos/             
+│   │   │   │   ├── domain/       
+│   │   │   │   ├── repository/   
+│   │   │   │   ├── service/      
+│   │   │   │   └── web/          
+│   │   │   ├── seguridad/        
+│   │   │   ├── sesion/           
+│   │   │   ├── web/              
+│   │   │   └── Aplicacion.java   
+│   │   │
 │   │   └── resources/
-│   │       ├── db/
-│   │       │   ├── schema.sql
-│   │       │   └── seed.sql
-│   │       ├── static/
-│   │       │   ├── index.html
-│   │       │   ├── pos.css
-│   │       │   └── pos.js
+│   │       ├── db/               
+│   │       ├── static/           
+│   │       ├── templates/        
 │   │       └── application.properties
-│   └── test/java/com/jaguar/
+│   │
+│   └── test/java/com/jaguar/     
+│       ├── controller/
 │       ├── db/
+│       ├── pos/
 │       ├── seguridad/
 │       ├── sesion/
-│       ├── web/
-│       └── AplicacionTest.java
-└── README.md
+│       └── web/
+│
+├── pom.xml                       
+└── README.md                     
+```
+
+### Organización por módulos
+
+- **controller:** recibe las solicitudes y coordina la navegación de la aplicación.
+- **db:** configura la conexión y el acceso a PostgreSQL.
+- **modelo:** contiene las clases que representan los datos del sistema.
+- **pos:** concentra las funciones del punto de venta, incluyendo ventas, tickets y cuentas por cobrar.
+- **seguridad:** administra los roles y permisos de acceso.
+- **sesion:** controla la autenticación y las sesiones de usuario.
+- **resources:** contiene las vistas, los estilos, los scripts y los recursos de configuración.
+- **test:** almacena las pruebas automatizadas del sistema.
+
