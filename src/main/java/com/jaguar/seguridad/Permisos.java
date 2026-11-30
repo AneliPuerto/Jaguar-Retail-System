@@ -16,13 +16,17 @@ public final class Permisos {
         // El diagrama le asigna consulta global y administración de cuentas por cobrar.
         PERMISOS.put(Rol.ADMINISTRADOR_CENTRAL, EnumSet.of(
                 Accion.CONSULTAR_INVENTARIO_GLOBAL,
+                Accion.CONSULTAR_INVENTARIO_CONSOLIDADO,
                 Accion.CONSULTAR_CUENTAS,
                 Accion.LIQUIDAR_CUENTA));
 
         // CDU administra el almacén principal, consulta su stock y abastece otras bodegas.
+        // Tarea 2: es el único que da de alta productos y, como almacén central, ve la tabla consolidada.
         PERMISOS.put(Rol.VENTAS_CDU, EnumSet.of(
                 Accion.GESTIONAR_INVENTARIO,
                 Accion.CONSULTAR_INVENTARIO_PROPIO,
+                Accion.CONSULTAR_INVENTARIO_CONSOLIDADO,
+                Accion.REGISTRAR_PRODUCTO,
                 Accion.TRASPASAR_MERCANCIA,
                 Accion.USAR_POS));
 
