@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket de venta | Jaguar Retail System</title>
+    <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+</head>
+<body>
+
+    <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+    <main class="ticket-page">
+
+        <div class="ticket-actions no-print">
+            <button type="button" class="primary" onclick="window.print()">
+                Imprimir ticket
+            </button>
+
+            <a th:if="${puedeUsarPOS}" th:href="@{/pos}">
+                Volver al punto de venta
+            </a>
+        </div>
+
+        <article class="ticket" aria-label="Ticket de venta">
+
+            <h1 th:text="${sistema}">Jaguar Retail System</h1>
+
+            <p class="ticket-centro">
+                Universidad Autónoma de Yucatán
+            </p>
+
+            <hr>
+
+            <dl class="ticket-datos">
+                <div>
+                    <dt>Folio</dt>
+                    <dd th:text="${ticket.folio()}">1</dd>
+                </div>
+
+                <div>
+                    <dt>Fecha</dt>
+                    <dd th:text="${#temporals.format(ticket.fecha(), 'dd/MM/yyyy')}">
+                        01/01/2026
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>Sucursal</dt>
+                    <dd th:text="${ticket.sucursal()}">CDU</dd>
+                </div>
+
+                <div>
+                    <dt>Vendedor</dt>
+                    <dd th:text="${ticket.vendedor()}">Vendedor</dd>
+                </div>
+            </dl>
+
+            <hr>
+
+            <table class="ticket-lineas">
+                <thead>
+                    <tr>
+                        <th>Cant</th>
+                        <th>Producto</th>
+                        <th>P.Unit</th>
+                        <th>Importe</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="d : ${ticket.detalles()}">
+                        <td th:text="${d.cantidad()}">1</td>
+
+                        <td th:text="${d.nombreProducto()}">
+                            Producto
+                        </td>
+
+                        <td th:text="${#numbers.formatDecimal(d.precioUnitarioConIva(), 1, 'COMMA', 2, 'POINT')}">
+                            0.00
+                        </td>
+
+                        <td th:text="${#numbers.formatDecimal(d.importeConIva(), 1, 'COMMA', 2, 'POINT')}">
+                            0.00
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="ticket-nota">
+                Precios con IVA incluido.
+            </p>
+
+            <hr>
+
+            <dl class="ticket-totales">
+                <div>
+                    <dt>Subtotal</dt>
+                    <dd th:text="'$' + ${#numbers.formatDecimal(ticket.totales().subtotal(), 1, 'COMMA', 2, 'POINT')}">
+                        $0.00
+                    </dd>
+                </div>
+
+                <div>
+                    <dt>IVA (16%)</dt>
+                    <dd th:text="'$' + ${#numbers.formatDecimal(ticket.totales().iva(), 1, 'COMMA', 2, 'POINT')}">
+                        $0.00
+                    </dd>
+                </div>
+
+                <div class="ticket-total">
+                    <dt>TOTAL</dt>
+                    <dd th:text="'$' + ${#numbers.formatDecimal(ticket.totales().total(), 1, 'COMMA', 2, 'POINT')}">
+                        $0.00
+                    </dd>
+                </div>
+            </dl>
+
+            <hr>
+
+            <dl class="ticket-datos">
+                <div>
+                    <dt>Forma de pago</dt>
+                    <dd th:text="${ticket.metodoPago().valorBD()}">
+                        Efectivo
+                    </dd>
+                </div>
+            </dl>
+
+            <hr>
+
+            <p class="ticket-facturacion">
+                <strong>Facturación</strong>
+                <br>
+                <span th:text="${instruccionesFacturacion}">
+                    Instrucciones
+                </span>
+            </p>
+
+            <p class="ticket-centro">
+                ¡Gracias por su compra!
+            </p>
+
+        </article>
+
+    </main>
+
+</body>
+</html>

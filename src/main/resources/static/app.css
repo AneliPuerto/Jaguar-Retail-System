@@ -1,0 +1,46 @@
+/* Estilos de la plantilla común (encabezado, menú, pie), el inicio de sesión y el ticket térmico. */
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 26px; background: #fff; border-bottom: 1px solid var(--line); }
+.app-title { font-size: 20px; letter-spacing: -.02em; }
+.app-header .eyebrow { margin-bottom: 3px; }
+.app-user { display: flex; align-items: center; gap: 12px; }
+.app-user form { margin: 0; }
+.app-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 26px; background: #fff; border-bottom: 1px solid var(--line); }
+.app-nav a { padding: 8px 14px; border-radius: 9px; color: var(--green); font-weight: 650; text-decoration: none; }
+.app-nav a:hover { background: #eaf4ed; }
+.app-nav a.activo { background: var(--green); color: #fff; }
+.app-footer { padding: 20px; color: var(--muted); font-size: 13px; text-align: center; }
+.login { max-width: 460px; }
+.login form { display: grid; gap: 4px; }
+
+/* Ticket de impresora térmica (80 mm) */
+.ticket-page { display: grid; justify-items: center; gap: 18px; padding: 28px 14px 48px; }
+.ticket-actions { display: flex; align-items: center; gap: 16px; }
+.ticket-actions .primary { width: auto; padding: 12px 22px; }
+.ticket { width: 80mm; max-width: 100%; padding: 5mm 4mm; background: #fff; border: 1px solid var(--line); box-shadow: 0 10px 32px #1833260b; color: #000; font: 12px/1.35 "Courier New", Courier, monospace; }
+.ticket h1 { margin: 0 0 2px; font-size: 15px; text-align: center; letter-spacing: 0; }
+.ticket hr { margin: 7px 0; border: 0; border-top: 1px dashed #000; }
+.ticket p { margin: 0 0 4px; }
+.ticket-centro { text-align: center; }
+.ticket-nota { font-size: 10px; text-align: right; }
+.ticket dl { margin: 0; }
+.ticket dl div { display: flex; justify-content: space-between; gap: 8px; }
+.ticket dt, .ticket dd { margin: 0; }
+.ticket dd { text-align: right; }
+.ticket-lineas { min-width: 0; width: 100%; border-collapse: collapse; }
+.ticket-lineas th, .ticket-lineas td { padding: 2px 2px; border: 0; color: #000; font-size: 11px; letter-spacing: 0; text-transform: none; vertical-align: top; }
+.ticket-lineas th:nth-child(n+3), .ticket-lineas td:nth-child(n+3) { text-align: right; white-space: nowrap; }
+.ticket-lineas th:first-child, .ticket-lineas td:first-child { width: 7mm; }
+.ticket-total { margin-top: 3px; font-size: 14px; font-weight: 700; }
+.ticket-facturacion { font-size: 11px; }
+
+@media print {
+  @page { size: 80mm auto; margin: 0; }
+  html, body { background: #fff !important; min-height: 0; }
+  .no-print { display: none !important; }
+  .ticket-page { display: block; padding: 0; }
+  .ticket { width: 80mm; margin: 0; border: 0; box-shadow: none; }
+}
+@media (max-width: 620px) {
+  .app-header { flex-direction: column; align-items: flex-start; padding: 14px; }
+  .app-nav { padding: 8px 14px; }
+}

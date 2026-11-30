@@ -107,7 +107,41 @@ En esta sección se registran las sesiones de trabajo sincrónicas y asincrónic
 | **2026-10-14** | Actualización de README y Métricas | Mariana | Actualización general del `README.md` principal del repositorio y consolidación de las métricas del proyecto. | 2026-10-31 | **Completado** |
 | **2026-10-14** | Soporte Visual de Exposición | **Hiram** | Diseño del formato gráfico y diapositivas ajustadas a la exposición de 5 minutos. | 2026-10-31 | **Completado** |
 
+---
 
+## Noviembre
+
+#### Sesión 8: Junta de Planeación de Entrega Final
+- **Fecha:** 16 de Noviembre de 2026
+- **Modalidad:** Sincrónica
+- **Asistentes:** Axel, Mariana, Hiram, Rodrigo.
+- **Objetivo:** Planear las tareas y el seguimiento de la etapa final del proyecto con los integrantes.
+
+##### Acuerdos Alcanzados
+1. Se planean las actividades de la etapa final del proyecto en reunión con los integrantes a partir del 16 de noviembre de 2026.
+2. Se acuerda formalizar la asignación de estas tareas en el repositorio de GitHub para su seguimiento.
+
+#### Sesión 9: Asignación Formal de Tareas en el Repositorio
+- **Fecha:** 24 de Noviembre de 2026
+- **Modalidad:** Sincrónica / Repositorio GitHub
+- **Asistentes:** Axel, Mariana, Hiram, Rodrigo.
+- **Objetivo:** Registrar y asignar formalmente las tareas en el repositorio, planeadas desde la junta del 16 de noviembre.
+
+##### Acuerdos Alcanzados
+1. Se asignan las tareas en el repositorio el 24 de noviembre de 2026 a partir de lo planeado en la junta del 16 de noviembre.
+
+### Registro de Asignación de Tareas, Monitoreo y Fechas Límite (Noviembre)
+
+| Fecha | Actividad | Responsables | Descripción / Decisiones Alcanzadas | Fecha Límite | Estado |
+| :--- | :--- | :--- | :--- | :---: | :---: |
+| **2026-11-16** | Junta de Planeación | Axel, Mariana, Hiram, Rodrigo | Junta con los integrantes para planear las tareas de la etapa final. | 2026-11-16 | **Completado** |
+| **2026-11-24** | Asignación de Tareas en el Repositorio | Axel, Mariana, Hiram, Rodrigo | Tareas asignadas formalmente en el repositorio (5 días antes del 29 de noviembre), planeadas desde la junta del 16 de noviembre. | 2026-11-29 | **Completado** |
+| **2026-11-24** | Tarea 1: BD, Conexión, Login y Permisos | Equipo (4 integrantes) | Esquema de BD, `seed.sql`, conexión, autenticación/sesión y control de permisos por rol. | 2026-11-29| **Completado** |
+| **2026-11-24** | Tarea 2: Inventario y Traspasos | Equipo (4 integrantes) | Clases de modelo (`Producto`, `Almacen`, `Inventario`), alta de producto en CDU, consulta de inventario y traspasos. | 2026-11-29 | **Completado** |
+| **2026-11-24** | Tarea 3: POS y Cobro | Equipo (4 integrantes) | Clases `Venta`, `DetalleVenta`, `Pago`, carrito, búsqueda de productos, pantalla de venta y cobro. | 2026-11-29 | **Completado** |
+| **2026-11-24** | Tarea 4: MVC, Interuady, Boleto y Documentación | Equipo (4 integrantes) | Estructura MVC y enrutador, plantilla base y menú, `CuentaPorCobrar` e Interuady, cuentas por cobrar, boleto imprimible y documentación final. | 2026-11-29 | **Completado** |
+| **2026-11-24** | Validación de Pruebas del Sistema | Axel, Mariana y Equipo completo | Validación conjunta de pruebas del sistema con Product Owner, Scrum Master y todos los integrantes. | 2026-11-30 | **Completado** |
+| **2026-11-24** | Video de la Última Entrega | Equipo completo | Grabación, edición y entrega del video correspondiente a la última entrega del proyecto. | 2026-11-30 | **Completado** |
 ---
 
 ###  Flujo de Trabajo (Estados)

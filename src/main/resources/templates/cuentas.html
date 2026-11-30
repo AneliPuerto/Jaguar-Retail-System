@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="'Cuentas por cobrar | ' + ${sistema}">Cuentas por cobrar | Jaguar Retail System</title>
+    <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+</head>
+<body>
+    <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+    <main class="layout">
+        <section class="sale-panel">
+            <div class="section-heading">
+                <h1>Cuentas por cobrar (Interuady)</h1>
+            </div>
+
+            <p th:if="${mensajeExito}" th:text="${mensajeExito}"></p>
+            <p class="error" th:if="${mensajeError}" th:text="${mensajeError}"></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Folio venta</th>
+                            <th>Dependencia</th>
+                            <th>CP responsable</th>
+                            <th>Solicitante / Autoriza</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                            <th>Fecha liquidación</th>
+                            <th th:if="${esAdministradorCentral}">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:if="${#lists.isEmpty(cuentas)}">
+                            <td th:colspan="${esAdministradorCentral ? 8 : 7}" class="empty">
+                                No hay cuentas por cobrar registradas.
+                            </td>
+                        </tr>
+                        <tr th:each="c : ${cuentas}">
+                            <td th:text="${c.ventaId()}">1</td>
+                            <td th:text="${c.dependencia()}">Dependencia</td>
+                            <td th:text="${c.cpResponsable()}">Responsable</td>
+                            <td th:text="${c.solicitante()}">Solicitante</td>
+                            <td th:text="'$' + ${#numbers.formatDecimal(c.monto(), 1, 'COMMA', 2, 'POINT')}">$0.00</td>
+                            <td th:text="${c.estado().valorBD()}">Pendiente</td>
+                            <td th:text="${c.fechaLiquidacion() != null ? #temporals.format(c.fechaLiquidacion().atZone(T(java.time.ZoneId).systemDefault()), 'dd/MM/yyyy HH:mm') : '—'}">—</td>
+                            <td th:if="${esAdministradorCentral}">
+                                <form th:if="${c.estado().name() == 'PENDIENTE'}"
+                                      th:action="@{/cuentas/{id}/liquidar(id=${c.id()})}"
+                                      method="post">
+                                    <button type="submit" class="primary">Liquidar</button>
+                                </form>
+                                <span th:unless="${c.estado().name() == 'PENDIENTE'}">Liquidada</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

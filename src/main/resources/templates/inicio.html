@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${sistema}">Jaguar Retail System</title>
+    <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+</head>
+
+<body>
+
+    <!-- Plantilla común: encabezado, usuario, rol y menú -->
+    <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+
+    <!-- Contenido de la pantalla de inicio -->
+    <main class="layout">
+        <section class="sale-panel">
+            <h1>Panel principal</h1>
+            <p>Bienvenido al sistema Jaguar Retail System.</p>
+            <p class="hint">Selecciona una opción del menú para comenzar.</p>
+        </section>
+    </main>
+
+</body>
+</html>

@@ -1,6 +1,5 @@
 package com.jaguar.modelo;
 
-/** Los 4 roles definitivos del sistema (RF-1.1). El nombre del enum es el valor guardado en BD. */
 public enum Rol {
     ADMINISTRADOR_CENTRAL("Administrador Central"),
     VENTAS_CDU("Ventas CDU"),

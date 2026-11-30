@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Plantilla común de todas las pantallas.
+     En el <head>:  <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+     En el <body>:  <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+     Usuario y rol los pone DatosSesionControllerAdvice y las opciones del menú MenuControllerAdvice
+     (con Permisos); ambos leen la sesión de AlmacenSesion. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <th:block th:fragment="estilos">
+        <link rel="stylesheet" th:href="@{/pos.css}">
+        <link rel="stylesheet" th:href="@{/app.css}">
+    </th:block>
+
+    <header th:fragment="encabezado" class="app-chrome no-print">
+
+        <div class="app-header">
+            <div>
+                <p class="eyebrow">JAGUAR RETAIL SYSTEM</p>
+                <strong class="app-title">Sistema de administración</strong>
+            </div>
+
+            <!-- Datos del usuario que inició sesión -->
+            <div class="app-user">
+                <span class="operator">
+                    <span th:text="${nombreUsuarioSesion}">Nombre del usuario</span>
+                    &middot;
+                    <span th:text="${rolUsuarioSesion}">Rol del usuario</span>
+                </span>
+
+                <!-- Cerrar sesión -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Menú dinámico según los permisos del rol -->
+        <nav class="app-nav" aria-label="Menú principal">
+            <a th:href="@{/inicio}">Inicio</a>
+            <a th:if="${puedeGestionarInventario}" th:href="@{/inventario/gestion}">Gestión de inventario</a>
+            <a th:if="${puedeConsultarInventarioGlobal}" th:href="@{/inventario/global}">Inventario global</a>
+            <a th:if="${puedeConsultarInventarioPropio}" th:href="@{/inventario/propio}">Mi inventario</a>
+            <a th:if="${puedeTraspasarMercancia}" th:href="@{/inventario/traspasos}">Traspasar mercancía</a>
+            <a th:if="${puedeUsarPOS}" th:href="@{/pos}">Punto de venta</a>
+            <a th:if="${puedeConsultarCuentas}" th:href="@{/cuentas}">Consultar cuentas</a>
+            <a th:if="${puedeLiquidarCuenta}" th:href="@{/cuentas/liquidar}">Liquidar cuenta</a>
+        </nav>
+
+    </header>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto de venta | Jaguar Retail System</title>
+    <th:block th:replace="~{fragments/plantilla :: estilos}"></th:block>
+</head>
+<body>
+    <header th:replace="~{fragments/plantilla :: encabezado}"></header>
+    <main class="layout">
+    <section class="search-panel" aria-labelledby="search-title">
+      <label id="search-title" for="product-search">Código de barras o nombre del producto</label>
+      <input id="product-search" type="search" autocomplete="off" autofocus
+             placeholder="Escanea un código o escribe un nombre">
+      <p class="hint">El lector USB escribe el código y envía Enter.</p>
+      <div id="suggestions" class="suggestions" role="listbox" aria-live="polite"></div>
+    </section>
+
+    <section class="sale-panel" aria-labelledby="cart-title">
+      <div class="section-heading"><h2 id="cart-title">Carrito</h2><span id="item-count">0 artículos</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Producto</th><th>Precio c/IVA</th><th>Cantidad</th><th>Importe</th><th></th></tr></thead>
+          <tbody id="cart-lines"><tr><td colspan="5" class="empty">Escanea o busca un producto para empezar.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="totals" aria-live="polite">
+        <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <div><span>IVA (16%)</span><strong id="iva">$0.00</strong></div>
+        <div class="grand-total"><span>Total</span><strong id="total">$0.00</strong></div>
+      </div>
+      <button id="checkout" class="primary" disabled>Cobrar</button>
+    </section>
+
+    <dialog id="payment-dialog">
+      <form id="payment-form" method="dialog">
+        <div class="section-heading"><h2>Confirmar cobro</h2><button type="button" id="cancel-payment" class="icon-button" aria-label="Cerrar">×</button></div>
+        <label for="payment-method">Método de pago</label>
+        <select id="payment-method" required>
+          <option value="EFECTIVO">Efectivo</option>
+          <option value="TARJETA">Tarjeta</option>
+          <option value="INTERUADY">Interuady</option>
+        </select>
+        <fieldset id="interuady-fields" hidden>
+          <legend>Datos obligatorios de Interuady</legend>
+          <label for="dependencia">Departamento / Dependencia</label>
+          <input id="dependencia" name="dependencia" maxlength="150" autocomplete="off">
+          <label for="cp-responsable">CP responsable del pago</label>
+          <input id="cp-responsable" name="cpResponsable" maxlength="150" autocomplete="off">
+          <label for="solicitante">Solicitante / Autoriza</label>
+          <input id="solicitante" name="solicitanteAutoriza" maxlength="150" autocomplete="off">
+        </fieldset>
+        <p id="payment-error" class="error" role="alert"></p>
+        <button id="confirm-payment" class="primary" type="submit">Confirmar venta</button>
+      </form>
+    </dialog>
+    <script th:src="@{/pos.js}" defer></script>
+  </main>
+</body>
+</html>
