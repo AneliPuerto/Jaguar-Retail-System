@@ -133,7 +133,7 @@ class BaseDatosTest {
         List<String> esquema = BaseDatos.dividirSentencias(leer("db/schema.sql"));
         List<String> seed = BaseDatos.dividirSentencias(leer("db/seed.sql"));
         assertEquals(7, esquema.stream().filter(s -> s.startsWith("CREATE TABLE")).count());
-        assertEquals(12, esquema.size()); // 7 tablas + 5 índices
+        assertEquals(16, esquema.size()); // 7 tablas + 4 de la migración de la Tarea 2 (código del producto) + 5 índices
         assertEquals(7, seed.size());     // 4 INSERT + 3 setval
     }
 

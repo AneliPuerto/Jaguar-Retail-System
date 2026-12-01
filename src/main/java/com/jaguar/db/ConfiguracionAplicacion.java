@@ -1,6 +1,10 @@
 package com.jaguar.db;
 
 import com.jaguar.dao.UsuarioDAO;
+import com.jaguar.dao.AlmacenDAO;
+import com.jaguar.dao.InventarioDAO;
+import com.jaguar.dao.ProductoDAO;
+import com.jaguar.inventario.ServicioInventario;
 import com.jaguar.sesion.ServicioAutenticacion;
 import javax.sql.DataSource;
 import org.springframework.context.annotation.Bean;
@@ -47,5 +51,26 @@ public class ConfiguracionAplicacion {
     @Bean
     public ServicioAutenticacion servicioAutenticacion(UsuarioDAO usuarioDAO) {
         return new ServicioAutenticacion(usuarioDAO);
+    }
+
+    @Bean
+    public ProductoDAO productoDAO(BaseDatos baseDatos) {
+        return new ProductoDAO(baseDatos);
+    }
+
+    @Bean
+    public AlmacenDAO almacenDAO(BaseDatos baseDatos) {
+        return new AlmacenDAO(baseDatos);
+    }
+
+    @Bean
+    public InventarioDAO inventarioDAO(BaseDatos baseDatos) {
+        return new InventarioDAO(baseDatos);
+    }
+
+    @Bean
+    public ServicioInventario servicioInventario(BaseDatos baseDatos, ProductoDAO productoDAO,
+                                                 AlmacenDAO almacenDAO, InventarioDAO inventarioDAO) {
+        return new ServicioInventario(baseDatos, productoDAO, almacenDAO, inventarioDAO);
     }
 }

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario | Jaguar Retail System</title>
+  <link rel="stylesheet" href="pos.css">
+  <link rel="stylesheet" href="inventario.css">
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <div><p class="eyebrow">JAGUAR RETAIL SYSTEM</p><h1>Inventario</h1></div>
+      <div class="topbar-actions">
+        <nav class="module-nav" aria-label="Módulos">
+          <a href="/pos">Punto de venta</a>
+          <a href="inventario.html" aria-current="page">Inventario</a>
+        </nav>
+        <div id="operator" class="operator">Cargando sesión…</div>
+      </div>
+    </header>
+
+    <p id="session-error" class="notice notice-error" role="alert" hidden></p>
+
+    <div class="tabs" role="tablist" aria-label="Secciones de inventario">
+      <button type="button" role="tab" id="tab-consulta" aria-controls="panel-consulta" aria-selected="true">Consulta de inventario</button>
+      <button type="button" role="tab" id="tab-alta" aria-controls="panel-alta" aria-selected="false" hidden>Alta de producto</button>
+      <button type="button" role="tab" id="tab-traspaso" aria-controls="panel-traspaso" aria-selected="false" hidden>Traspaso</button>
+    </div>
+
+    <!-- 2.3 Consulta de inventario -->
+    <section id="panel-consulta" class="panel" role="tabpanel" aria-labelledby="tab-consulta">
+      <div class="section-heading">
+        <h2>Consulta de inventario</h2>
+        <span id="consulta-resumen"></span>
+      </div>
+      <form id="consulta-form" class="search-row" role="search">
+        <label for="consulta-q" class="visually-hidden">Código de barras o nombre del producto</label>
+        <input id="consulta-q" type="search" autocomplete="off" placeholder="Código de barras o nombre del producto">
+        <button type="submit">Buscar</button>
+        <button type="button" id="consulta-limpiar" class="secondary">Limpiar</button>
+      </form>
+      <p id="consulta-mensaje" class="error" role="alert"></p>
+      <div class="table-wrap">
+        <table id="inventario-tabla">
+          <thead></thead>
+          <tbody><tr><td class="empty">Cargando inventario…</td></tr></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2.2 Alta de producto (solo CDU) -->
+    <section id="panel-alta" class="panel" role="tabpanel" aria-labelledby="tab-alta" hidden>
+      <div class="section-heading">
+        <h2>Alta de producto</h2>
+        <span>El código de barras se genera automáticamente</span>
+      </div>
+      <form id="alta-form" class="form-grid" novalidate>
+        <div class="field"><label for="alta-codigo">Código</label><input id="alta-codigo" name="codigo" required maxlength="40" autocomplete="off" placeholder="Ej. PLY-AZ-M"></div>
+        <div class="field span-2"><label for="alta-nombre">Nombre</label><input id="alta-nombre" name="nombre" required maxlength="120" autocomplete="off"></div>
+        <div class="field"><label for="alta-tipo">Tipo</label><input id="alta-tipo" name="tipo" required maxlength="60" placeholder="Playera, Gorra…"></div>
+        <div class="field"><label for="alta-color">Color</label><input id="alta-color" name="color" required maxlength="60"></div>
+        <div class="field"><label for="alta-talla">Talla</label><input id="alta-talla" name="talla" required maxlength="20" placeholder="M, G, Única…"></div>
+        <div class="field"><label for="alta-costo">Costo neto</label><input id="alta-costo" name="costoNeto" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+        <div class="field"><label for="alta-precio">Precio de venta</label><input id="alta-precio" name="precioVenta" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+        <div class="field"><label for="alta-proveedor">Proveedor</label><input id="alta-proveedor" name="proveedor" required maxlength="120"></div>
+        <div class="field"><label for="alta-almacen">Almacén</label><select id="alta-almacen" name="almacenId" required></select></div>
+        <div class="field"><label for="alta-existencia">Existencia inicial</label><input id="alta-existencia" name="existenciaInicial" type="number" min="0" step="1" inputmode="numeric" required value="0"></div>
+        <div class="form-actions span-3">
+          <p id="alta-mensaje" class="error" role="alert"></p>
+          <button id="alta-guardar" class="primary" type="submit">Registrar producto</button>
+        </div>
+      </form>
+      <div id="alta-resultado" class="result-card" hidden>
+        <div>
+          <p id="alta-exito" class="success" role="status"></p>
+          <dl class="result-data">
+            <div><dt>Código</dt><dd id="alta-res-codigo"></dd></div>
+            <div><dt>Código de barras</dt><dd id="alta-res-barras"></dd></div>
+          </dl>
+        </div>
+        <div id="barcode-card" class="barcode-card">
+          <p id="barcode-nombre" class="barcode-name"></p>
+          <div id="barcode-svg"></div>
+          <button type="button" id="barcode-imprimir" class="secondary">Imprimir etiqueta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.4 Traspaso entre almacenes (solo CDU) -->
+    <section id="panel-traspaso" class="panel" role="tabpanel" aria-labelledby="tab-traspaso" hidden>
+      <div class="section-heading">
+        <h2>Traspaso entre almacenes</h2>
+        <span id="traspaso-origen-texto"></span>
+      </div>
+      <form id="traspaso-form" class="form-grid" novalidate>
+        <div class="field span-2"><label for="traspaso-producto">Producto</label><select id="traspaso-producto" name="productoId" required></select>
+          <p id="traspaso-disponible" class="hint"></p></div>
+        <div class="field"><label for="traspaso-destino">Almacén destino</label><select id="traspaso-destino" name="almacenDestinoId" required></select></div>
+        <div class="field"><label for="traspaso-cantidad">Cantidad</label><input id="traspaso-cantidad" name="cantidad" type="number" min="1" step="1" inputmode="numeric" required></div>
+        <div class="form-actions span-3">
+          <p id="traspaso-mensaje" class="error" role="alert"></p>
+          <p id="traspaso-exito" class="success" role="status"></p>
+          <button id="traspaso-confirmar" class="primary" type="submit">Confirmar traspaso</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="inventario.js" defer></script>
+</body>
+</html>
