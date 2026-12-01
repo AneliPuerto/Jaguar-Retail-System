@@ -19,7 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
  */
 final class SesionHttp {
 
-    static final String ATRIBUTO_SESION = "sesion";
+    static final String ATRIBUTO_SESION = "JAGUAR_SESION";
     private static final String SIN_SESION = "Inicia sesión para usar el inventario.";
 
     private SesionHttp() { }

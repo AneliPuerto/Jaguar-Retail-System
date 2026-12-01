@@ -41,7 +41,7 @@ class InventarioControllerTest {
 
     private static HttpSession conSesion(Sesion sesion) {
         Map<String, Object> atributos = new HashMap<>();
-        atributos.put("sesion", sesion);
+        atributos.put("JAGUAR_SESION", sesion);
         return sesionHttp(atributos);
     }
 
