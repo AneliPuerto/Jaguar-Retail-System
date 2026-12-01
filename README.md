@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo-jaguar.png" alt="Jaguar Retail System" width="420">
+</p>
+
 # Jaguar Retail System
  **Sistema Integral POS y Control de Inventarios Centralizado (UADY)**
 ## Propuesta de Valor
