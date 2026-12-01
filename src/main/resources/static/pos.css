@@ -62,7 +62,15 @@ fieldset { margin: 18px 0; padding: 15px; border: 1px solid var(--line); border-
 fieldset legend { padding: 0 5px; }
 .icon-button { padding: 0 4px; font-size: 26px; line-height: 1; }
 .error { min-height: 20px; margin: 12px 0; color: #a32828; font-size: 13px; }
+/* Navegación entre módulos (Punto de venta / Inventario) */
+.topbar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; }
+.module-nav { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+.module-nav a { padding: 7px 13px; border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 650; text-decoration: none; }
+.module-nav a:hover { color: #24543a; background: #f5f8f6; }
+.module-nav a[aria-current="page"] { background: var(--green); color: #fff; }
+.module-nav a:focus-visible { outline: 3px solid #b8dec5; outline-offset: 2px; }
 @media (max-width: 620px) {
+  .topbar-actions { justify-content: flex-start; }
   .layout { padding: 23px 14px 40px; }
   .topbar { align-items: flex-start; flex-direction: column; margin-bottom: 20px; }
   .search-panel, .sale-panel { padding: 18px; border-radius: 13px; }

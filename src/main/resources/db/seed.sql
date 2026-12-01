@@ -1,5 +1,6 @@
 -- Jaguar Retail System - Datos de ejemplo (SOLO DESARROLLO Y PRUEBAS)
 -- Tarea 1.2: 3 bodegas, 4 usuarios (uno por rol), 10 productos con existencias. Es idempotente.
+-- Tarea 2: cada producto lleva su código interno (JAG-0001...), el mismo que asigna la migración de schema.sql.
 --
 -- ADVERTENCIA: contiene contraseñas conocidas. BaseDatos se niega a cargarlo si JAGUAR_ENTORNO=produccion.
 --
@@ -22,17 +23,17 @@ INSERT INTO usuarios (id, nombre, usuario, contrasena, rol, bodega_id) VALUES
     (4, 'Ventas Matemáticas', 'ventas_matematicas', 'pbkdf2_sha256$600000$XT6uDvUy4qZThGic8cjptA==$66TGzTKg4PCpPdYQzMIHUTHG1GK2I+UwcyC4vN1y6sI=', 'VENTAS_MATEMATICAS', 3)
 ON CONFLICT DO NOTHING;
 
-INSERT INTO productos (id, codigo_barras, nombre, tipo, color, talla, costo_neto, precio_venta, proveedor) VALUES
-    (1,  '7501000000011', 'Playera Jaguar',          'Playera',   'Azul',    'M',     85.00, 150.00, 'Textiles del Sureste'),
-    (2,  '7501000000028', 'Playera Jaguar',          'Playera',   'Blanco',  'L',     85.00, 150.00, 'Textiles del Sureste'),
-    (3,  '7501000000035', 'Sudadera UADY',           'Sudadera',  'Azul',    'M',    190.00, 320.00, 'Textiles del Sureste'),
-    (4,  '7501000000042', 'Sudadera UADY',           'Sudadera',  'Gris',    'G',    190.00, 320.00, 'Textiles del Sureste'),
-    (5,  '7501000000059', 'Gorra bordada UADY',      'Gorra',     'Negro',   'Única', 55.00, 110.00, 'Gorras Peninsular'),
-    (6,  '7501000000066', 'Termo universitario',     'Accesorio', 'Plata',   'Única', 70.00, 140.00, 'Distribuidora Mérida'),
-    (7,  '7501000000073', 'Libreta profesional',     'Papelería', 'Azul',    'Única', 18.00,  35.00, 'Papelera Yucateca'),
-    (8,  '7501000000080', 'Mochila Jaguar',          'Accesorio', 'Negro',   'Única',210.00, 380.00, 'Distribuidora Mérida'),
-    (9,  '7501000000097', 'Taza cerámica UADY',      'Accesorio', 'Blanco',  'Única', 32.00,  65.00, 'Distribuidora Mérida'),
-    (10, '7501000000103', 'Llavero Jaguar',          'Accesorio', 'Dorado',  'Única',  9.00,  25.00, 'Gorras Peninsular')
+INSERT INTO productos (id, codigo, codigo_barras, nombre, tipo, color, talla, costo_neto, precio_venta, proveedor) VALUES
+    (1,  'JAG-0001', '7501000000011', 'Playera Jaguar',          'Playera',   'Azul',    'M',     85.00, 150.00, 'Textiles del Sureste'),
+    (2,  'JAG-0002', '7501000000028', 'Playera Jaguar',          'Playera',   'Blanco',  'L',     85.00, 150.00, 'Textiles del Sureste'),
+    (3,  'JAG-0003', '7501000000035', 'Sudadera UADY',           'Sudadera',  'Azul',    'M',    190.00, 320.00, 'Textiles del Sureste'),
+    (4,  'JAG-0004', '7501000000042', 'Sudadera UADY',           'Sudadera',  'Gris',    'G',    190.00, 320.00, 'Textiles del Sureste'),
+    (5,  'JAG-0005', '7501000000059', 'Gorra bordada UADY',      'Gorra',     'Negro',   'Única', 55.00, 110.00, 'Gorras Peninsular'),
+    (6,  'JAG-0006', '7501000000066', 'Termo universitario',     'Accesorio', 'Plata',   'Única', 70.00, 140.00, 'Distribuidora Mérida'),
+    (7,  'JAG-0007', '7501000000073', 'Libreta profesional',     'Papelería', 'Azul',    'Única', 18.00,  35.00, 'Papelera Yucateca'),
+    (8,  'JAG-0008', '7501000000080', 'Mochila Jaguar',          'Accesorio', 'Negro',   'Única',210.00, 380.00, 'Distribuidora Mérida'),
+    (9,  'JAG-0009', '7501000000097', 'Taza cerámica UADY',      'Accesorio', 'Blanco',  'Única', 32.00,  65.00, 'Distribuidora Mérida'),
+    (10, 'JAG-0010', '7501000000103', 'Llavero Jaguar',          'Accesorio', 'Dorado',  'Única',  9.00,  25.00, 'Gorras Peninsular')
 ON CONFLICT DO NOTHING;
 
 -- Existencias por bodega (llave compuesta producto_id + bodega_id).
