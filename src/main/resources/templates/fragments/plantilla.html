@@ -38,12 +38,8 @@
         <!-- Menú dinámico según los permisos del rol -->
         <nav class="app-nav" aria-label="Menú principal">
             <a th:href="@{/inicio}">Inicio</a>
-            <a th:if="${puedeGestionarInventario or puedeConsultarInventarioGlobal}"
-               th:href="@{/inventario.html}">Módulo de inventario</a>
-            <a th:if="${puedeGestionarInventario}" th:href="@{/inventario/gestion}">Gestión de inventario</a>
-            <a th:if="${puedeConsultarInventarioGlobal}" th:href="@{/inventario/global}">Inventario global</a>
-            <a th:if="${puedeConsultarInventarioPropio}" th:href="@{/inventario/propio}">Mi inventario</a>
-            <a th:if="${puedeTraspasarMercancia}" th:href="@{/inventario/traspasos}">Traspasar mercancía</a>
+            <a th:if="${puedeGestionarInventario or puedeConsultarInventarioGlobal or puedeConsultarInventarioPropio}"
+               th:href="@{/inventario.html}">Inventario</a>
             <a th:if="${puedeUsarPOS}" th:href="@{/pos}">Punto de venta</a>
             <a th:if="${puedeConsultarCuentas}" th:href="@{/cuentas}">Consultar cuentas</a>
             <a th:if="${puedeLiquidarCuenta}" th:href="@{/cuentas/liquidar}">Liquidar cuenta</a>
